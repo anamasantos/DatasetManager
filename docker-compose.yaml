@@ -1,0 +1,46 @@
+version: '3.3'
+
+services:
+  aplication_fasthtml:
+    depends_on:
+      - aplication_db
+    build:
+      context: .
+      dockerfile: dockerfile.aplication
+    volumes:
+      - ./main.py:/usr/src/app/main.py
+      - ./classes:/usr/src/app/classes
+      - ./CssFiles:/usr/src/app/CssFiles
+    ports:
+      - "5000:5000"
+    networks:
+      - aplicationNetwork
+    environment:
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      DB_HOST: aplication_db
+    # command: ["python", "main.py"]
+
+  aplication_db:
+    image: postgres
+    container_name: aplication_db
+    restart: always
+    shm_size: 128mb
+    volumes:
+      - type: tmpfs
+        target: /dev/shm
+        tmpfs:
+          size: 134217728
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    networks:
+      - aplicationNetwork
+
+networks:
+  aplicationNetwork:
+   driver: host

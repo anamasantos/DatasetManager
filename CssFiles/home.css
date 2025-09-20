@@ -1,0 +1,12 @@
+@import url(/CssFiles/base.css);
+
+body {
+    background-image: url('/CssFiles/home_background.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    height: 100vh; /* Garantir que o fundo ocupe toda a tela */
+    margin: 0; /* Remover margem padrão do body */
+  }
+
+

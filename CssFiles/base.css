@@ -1,0 +1,189 @@
+
+.titulo {
+    width: 100%;
+    background-color: #ffffff;
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin: 0 0 20px 0;
+    text-transform: uppercase;
+}
+
+.paragrafo {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #333;
+    text-align: left;
+    margin: 0 0 5px 0;
+    text-transform: uppercase;
+}
+
+
+/* FORMULÁRIOS */
+
+form {
+    width: 100%;
+    max-width: 500px;
+    margin: 10px auto;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+form fieldset {
+    width: 100%;
+    max-width: 700px;
+    border: none;
+    padding: 0;
+    margin: 10px 0;
+}
+
+form fieldset legend {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #020802;
+    padding-bottom: 10px;
+}
+
+input,
+select {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 600px;
+    padding: 10px;
+    font-size: 16px;
+    border: 4px solid #1068bf;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    transition: border-color 0.3s;
+    margin: 5px 0;
+}
+
+input:focus,
+select:focus {
+    border-color: #4CAF50;
+    background-color: #fff;
+    outline: none;
+}
+
+
+/* BOTÕES */
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #4CAF50;
+    border: none;
+    margin-right: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #09380b;
+}
+
+button[type="submit"]:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+
+/* Estilo do menu principal */
+.menu {
+    background-color: #1068bf;
+    font-family: 'Courier New', monospace;
+    width: 100%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+
+.usuario-logado {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 20px;
+    transition: background-color 0.3s;
+}
+
+.menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    height: 60px;
+}
+
+.menu li {
+    position: relative; /* Necessário para posicionar o submenu corretamente */
+    flex: 1;
+    text-align: center;
+}
+
+/* Link principal */
+.menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 20px;
+    transition: background-color 0.3s;
+}
+
+.menu .submenu{
+    display: none;
+}
+
+.menu a:hover {
+    background-color: #4CAF50;
+}
+
+/* SUBMENU - escondido inicialmente */
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #4CAF50;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 999;
+}
+
+/* Itens do submenu */
+.submenu li {
+    width: 100%;
+}
+
+.submenu a {
+    display: flex;
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    text-align: left;
+}
+
+.submenu a:hover {
+    background-color: #555;
+}
+
+/* Exibe o submenu apenas quando o pai for hover */
+.dropdown:hover .submenu {
+    display: flex;
+}
